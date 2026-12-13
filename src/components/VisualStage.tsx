@@ -123,7 +123,6 @@ export default function VisualStage({ stage, tab, overlay, isItem, lang }: Props
     const n = i + 1;
     const style = {
       ...toStyle(stage.item),
-      ...(stage.fonts ? { fontSize: stage.fonts[i] } : {}),
       ...(n === 3 ? toStyle(stage.item3) : {}),
     };
     return (
@@ -181,7 +180,7 @@ export default function VisualStage({ stage, tab, overlay, isItem, lang }: Props
 
   return (
     <>
-      <div className={'canvas' + (isGrid ? ' canvas-grid' : '')}>
+      <div className={'canvas' + (isGrid ? ' canvas-grid' : '') + (stage.scrollX ? ' scroll-x' : '')}>
         <div className="stage-flow">
           {stage.preText && <span className="pretext">{t('textBefore', lang)} </span>}
           <div ref={ref} className="stage-container" style={toStyle(stage.container)}>

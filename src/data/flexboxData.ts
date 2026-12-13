@@ -86,6 +86,7 @@ export const flexboxProps: PropDef[] = [
         container: [['display', 'flex'], ['flex-wrap', v], ['height', '190px'], GAP],
         item: [['width', '40%'], ['flex-shrink', '0'], ['height', '52px']],
         count: 3,
+        scrollX: true,
       }),
   },
   {
@@ -151,7 +152,7 @@ export const flexboxProps: PropDef[] = [
     scope: 'container',
     initial: 'stretch',
     defaultLabel: 'stretch',
-    options: ['stretch', 'flex-start', 'flex-end', 'center', 'baseline'],
+    options: ['stretch', 'flex-start', 'flex-end', 'center'],
     desc: L(
       'Выравнивает элементы по поперечной оси внутри строки.',
       'Aligns items along the cross axis within their line.',
@@ -161,13 +162,11 @@ export const flexboxProps: PropDef[] = [
       'flex-start': L('Элементы прижаты к началу поперечной оси (вверх).', 'Items sit at the start of the cross axis (top).'),
       'flex-end': L('Элементы прижаты к концу поперечной оси (вниз).', 'Items sit at the end of the cross axis (bottom).'),
       center: L('Элементы по центру поперечной оси.', 'Items are centered on the cross axis.'),
-      baseline: L('Элементы выравниваются по базовой линии текста — заметно при разных размерах шрифта.', 'Items align on their text baselines — obvious with different font sizes.'),
     },
     stage: (v) =>
       makeStage({
         container: [['display', 'flex'], ['align-items', v], H220, GAP],
         count: 4,
-        fonts: [14, 20, 26, 16],
       }),
   },
 
@@ -203,7 +202,7 @@ export const flexboxProps: PropDef[] = [
     scope: 'item',
     initial: 'auto',
     defaultLabel: 'auto',
-    options: ['auto', 'flex-start', 'flex-end', 'center', 'baseline', 'stretch'],
+    options: ['auto', 'flex-start', 'flex-end', 'center', 'stretch'],
     desc: L(
       'Переопределяет align-items контейнера для одного элемента.',
       'Overrides the container’s align-items for a single item.',
@@ -213,7 +212,6 @@ export const flexboxProps: PropDef[] = [
       'flex-start': L('Элемент прижат к началу поперечной оси.', 'The item sits at the start of the cross axis.'),
       'flex-end': L('Элемент прижат к концу поперечной оси.', 'The item sits at the end of the cross axis.'),
       center: L('Элемент по центру поперечной оси.', 'The item is centered on the cross axis.'),
-      baseline: L('Элемент выравнивается по базовой линии текста.', 'The item aligns to the text baseline.'),
       stretch: L('Элемент растягивается на всю высоту контейнера.', 'The item stretches to the full container height.'),
     },
     stage: (v) =>
@@ -236,14 +234,15 @@ export const flexboxProps: PropDef[] = [
       'Sets an item’s initial size along the main axis before free space is distributed.',
     ),
     explain: {
-      auto: L('Размер берётся из width или из содержимого элемента.', 'Size comes from the item’s width or its content.'),
-      '0': L('Начальный размер ноль — элемент сжимается до минимума содержимого.', 'The initial size is zero — the item shrinks to its minimum content size.'),
-      '120px': L('Фиксированный начальный размер 120px.', 'A fixed initial size of 120px.'),
-      '50%': L('Половина ширины контейнера.', 'Half of the container’s width.'),
+      auto: L('Значение по умолчанию: размер берётся из width (56px).', 'The default: the size comes from width (56px).'),
+      '0': L('flex-basis приоритетнее width: ширина 56px игнорируется, элемент сжимается до минимума содержимого.', 'flex-basis wins over width: the 56px width is ignored and the item shrinks to its minimum content size.'),
+      '120px': L('flex-basis приоритетнее width: элемент получает 120px вместо 56px.', 'flex-basis wins over width: the item gets 120px instead of 56px.'),
+      '50%': L('flex-basis приоритетнее width: половина ширины контейнера вместо 56px.', 'flex-basis wins over width: half of the container instead of 56px.'),
     },
     stage: (v) =>
       makeStage({
-        container: [['display', 'flex'], GAP],
+        container: [['display', 'flex'], ['gap', '12px'], ['padding', '16px'], ['height', '220px'], ['align-items', 'center']],
+        item: [['width', '56px'], ['min-height', '56px'], ['flex-shrink', '0']],
         item3: [['flex-basis', v]],
         count: 4,
       }),

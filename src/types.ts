@@ -17,8 +17,8 @@ export interface StageInput {
   /** Declarations applied to `.item:nth-child(3)`. */
   item3?: Decl;
   count: number;
-  /** Optional per-item font sizes (purely presentational). */
-  fonts?: number[];
+  /** Allow horizontal scrolling of the canvas when items overflow. */
+  scrollX?: boolean;
   /** Render "text before container" so block vs inline is visible. */
   preText?: boolean;
   /** Live row-gap / column-gap readouts. */
