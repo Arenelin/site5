@@ -43,6 +43,8 @@ export interface PropDef {
   options: string[];
   desc: L10n;
   explain: Record<string, L10n>;
+  /** Stack the result above the code (for previews that need more width). */
+  wide?: boolean;
   /** Whether the axes / lines overlay starts enabled. */
   overlayDefault?: boolean;
   stage: (value: string) => Stage;

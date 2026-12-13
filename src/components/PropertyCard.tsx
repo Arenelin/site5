@@ -75,7 +75,7 @@ export default function PropertyCard({ def, num, tab, lang, hidden }: Props) {
         </button>
       </div>
 
-      <div className="workspace">
+      <div className={'workspace' + (def.wide ? ' stack' : '')}>
         <section className="panel">
           <div className="panel-bar">
             <span className="lbl">

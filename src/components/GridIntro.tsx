@@ -164,10 +164,9 @@ export default function GridIntro({ lang }: { lang: Lang }) {
 
   if (mode === 'container') {
     live = tx(
-      'Пунктирная рамка — это grid-контейнер. Всё, что лежит внутри на один уровень глубже, становится grid-элементом.',
-      'The dashed frame is the grid container. Everything one level inside it becomes a grid item.',
+      'Выделенная рамка — это grid-контейнер. Всё, что лежит внутри на один уровень глубже, становится grid-элементом.',
+      'The highlighted frame is the grid container. Everything one level inside it becomes a grid item.',
     );
-    hint = tx('Здесь нечего кликать — просто смотрите на выделенную рамку.', 'Nothing to click here — just look at the highlighted frame.');
     codeLines = ['.container {', '  display: grid;', `  grid-template-columns: repeat(${N}, 1fr);`, `  grid-template-rows: repeat(${N}, ${ROW_H}px);`, '}'];
   } else if (mode === 'items') {
     if (selItem) {
@@ -330,7 +329,7 @@ export default function GridIntro({ lang }: { lang: Lang }) {
               <h3 className="mono">{term.term[lang]}</h3>
               <p className="tg-def">{code(term.def[lang])}</p>
               <p className="tg-live">{live}</p>
-              <p className="tg-hint">☝ {hint}</p>
+              {hint && <p className="tg-hint">☝ {hint}</p>}
             </div>
             <section className="panel code-panel">
               <div className="panel-bar code-bar">
